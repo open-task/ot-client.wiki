@@ -42,7 +42,7 @@ cp -rf dist/* /opt/opentask
 yum install -y nginx
 systemctl start nginx
 ```
-编辑配置文件`/etc/nginx/conf.d/opentask.conf`
+编辑配置文件`/etc/nginx/conf.d/opentask.conf`。
 
 ```
     upstream engine {
@@ -73,3 +73,4 @@ systemctl start nginx
         }
     }
 ```
+更多配置可参考<https://cli.vuejs.org/guide/deployment.html#docker-nginx>
