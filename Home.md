@@ -21,3 +21,11 @@ curl -sL https://rpm.nodesource.com/setup_10.x | bash -
      sudo yum install yarn
 ```
 按提示安装nodejs和yarn即可。gcc-c++ make可以不安装。
+
+## 2. 按README操作即可
+
+```bash
+yarn install
+yarn run build
+```
+`build`后生成的静态文件存放在`dist`。
