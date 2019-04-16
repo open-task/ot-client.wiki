@@ -74,3 +74,23 @@ systemctl start nginx
     }
 ```
 更多配置可参考<https://cli.vuejs.org/guide/deployment.html#docker-nginx>
+
+## 二、阿里云Ubuntu 18.04 LTS全新部署
+
+### 1. 安装NodeJs和yarn
+```bash
+# Using Ubuntu
+curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
+sudo apt-get install -y nodejs
+```
+成功后输出如下提示
+```
+## Run `sudo apt-get install -y nodejs` to install Node.js 10.x and npm
+## You may also need development tools to build native addons:
+     sudo apt-get install gcc g++ make
+## To install the Yarn package manager, run:
+     curl -sL https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
+     echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
+     sudo apt-get update && sudo apt-get install yarn
+```
+按步骤安装yarn
