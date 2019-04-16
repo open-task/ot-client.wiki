@@ -112,9 +112,13 @@ cp -rf dist/* /opt/opentask
 
 ## 3. 部署nginx
 ```bash
-yum install -y nginx
-systemctl start nginx
+apt install -y nginx
 ```
+安装完以后nginx会注册服务并自动启动，可以检查下启动是否成功
+```bash
+service nginx status
+```
+
 编辑配置文件`/etc/nginx/conf.d/opentask.conf`。
 
 ```
