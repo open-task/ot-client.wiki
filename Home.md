@@ -94,3 +94,56 @@ sudo apt-get install -y nodejs
      sudo apt-get update && sudo apt-get install yarn
 ```
 按步骤安装yarn
+
+## 2. build
+
+按README操作即可
+
+```bash
+yarn install
+yarn run build
+```
+`build`后生成的静态文件存放在`dist`。
+
+```bash
+mkdir -p /opt/opentask /opt/log/opentask
+cp -rf dist/* /opt/opentask
+```
+
+## 3. 部署nginx
+```bash
+yum install -y nginx
+systemctl start nginx
+```
+编辑配置文件`/etc/nginx/conf.d/opentask.conf`。
+
+```
+    upstream engine {
+        server localhost:8080;
+    }
+
+    server {
+        listen       80;
+        server_name  39.100.36.238 opentask.chainpower.io;
+        error_log    /opt/log/opentask/error.log;
+        access_log   /opt/log/opentask/access.log  main;
+
+        location / {
+            root         /opt/opentask;
+            index  index.html;
+            try_files $uri $uri/ /index.html;
+        }
+        location /v1 {
+            proxy_pass http://engine;
+        }
+
+        error_page 404 /404.html;
+            location = /40x.html {
+        }
+
+        error_page 500 502 503 504 /50x.html;
+            location = /50x.html {
+        }
+    }
+```
+更多配置可参考<https://cli.vuejs.org/guide/deployment.html#docker-nginx>
