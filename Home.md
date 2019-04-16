@@ -128,9 +128,9 @@ service nginx status
 
     server {
         listen       80;
-        server_name  39.100.36.238 opentask.chainpower.io;
+        server_name  47.92.64.129 opentask.chainpower.io;
         error_log    /opt/log/opentask/error.log;
-        access_log   /opt/log/opentask/access.log  main;
+        access_log   /opt/log/opentask/access.log;
 
         location / {
             root         /opt/opentask;
